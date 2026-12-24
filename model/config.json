@@ -1,0 +1,10 @@
+{
+ "vocab": 16384,
+ "d": 512,
+ "layers": 9,
+ "heads": 8,
+ "experts": 8,
+ "ff": 736,
+ "topk": 2,
+ "ctx": 512
+}

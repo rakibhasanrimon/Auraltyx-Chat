@@ -1,0 +1,208 @@
+<!-- Auraltyx AI 100M
+     Copyright (c) 2026 Rakib Hasan Rimon. All Rights Reserved.
+     Developer: Rakib Hasan Rimon | rakibhasanrimon77@gmail.com
+     Website: https://rakibhasanrimon.wordpress.com/
+     Private educational licence - see LICENSE. Do not remove this credit. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auraltyx AI 100M — Admin Panel</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif; color: #1c2440; min-height: 100vh;
+    padding: 26px 16px;
+    background:
+      radial-gradient(700px 500px at 15% 10%, rgba(255,183,217,.75), transparent 60%),
+      radial-gradient(800px 600px at 85% 15%, rgba(147,197,253,.8), transparent 60%),
+      linear-gradient(160deg, #eef4ff, #f7efff 55%, #ffeef7);
+  }
+  .card {
+    max-width: 860px; margin: 0 auto 20px; padding: 26px; border-radius: 26px;
+    background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8);
+    backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%);
+    box-shadow: 0 18px 50px rgba(80,90,180,.22), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  h1 { font-size: 24px; margin-bottom: 6px; } h2 { font-size: 18px; margin-bottom: 12px; }
+  p { color: #4a5478; line-height: 1.55; font-size: 14.5px; margin-bottom: 12px; }
+  input {
+    width: 100%; padding: 13px 16px; border-radius: 14px; margin-bottom: 12px; font-size: 15px;
+    border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.75); outline: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  button {
+    border: none; border-radius: 999px; padding: 12px 24px; font-weight: 600; cursor: pointer;
+    color: #fff; background: linear-gradient(135deg,#6f9dff,#a678ff 60%,#ff8fc7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 10px 24px rgba(140,120,255,.4);
+  }
+  button.small { padding: 7px 16px; font-size: 13px; }
+  button.ghost { background: rgba(255,255,255,.8); color: #1c2440; border: 1px solid rgba(255,255,255,.9); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(120,130,190,.18); }
+  code, pre { font-family: Consolas, monospace; }
+  pre {
+    background: rgba(20,24,52,.88); color: #e8ecff; padding: 16px; border-radius: 16px;
+    overflow-x: auto; font-size: 13px; line-height: 1.55; margin-bottom: 12px;
+  }
+  .newkey {
+    background: rgba(220,255,230,.75); border: 1px solid rgba(90,200,140,.5);
+    padding: 14px 16px; border-radius: 16px; margin-bottom: 14px; word-break: break-all; display: none;
+  }
+  .warn { background: rgba(255,240,210,.8); border: 1px solid rgba(230,180,80,.55);
+    padding: 14px 16px; border-radius: 16px; margin-bottom: 14px; }
+  .hidden { display: none; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .row input { flex: 1; margin-bottom: 0; }
+  #msg { min-height: 20px; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="card" id="loginCard">
+    <h1>Auraltyx Chat — Admin Panel</h1>
+    <p>Enter the admin password to manage API keys.</p>
+    <input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
+    <button id="loginBtn">Log in</button>
+    <p id="loginMsg" style="color:#c0392b;margin-top:10px"></p>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="card">
+      <h1>API Keys</h1>
+      <p>Create keys for your own apps. A new key is shown <b>only once</b> — copy it and keep it secret.
+      <div class="newkey" id="newKey"></div>
+      <div class="row">
+        <input id="keyName" placeholder="Key name, e.g. My Website">
+        <button id="createBtn">Create API Key</button>
+      </div>
+      <p id="msg"></p>
+      <p id="totals" style="font-weight:600"></p>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Name</th><th>Key</th><th>Requests</th><th>Input tokens</th>
+        <th>Output tokens</th><th>Today</th><th>Last used</th><th>Status</th><th></th></tr></thead>
+        <tbody id="keyRows"></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How to use the API</h2>
+      <p>Your computer must stay on with this server running. On the same computer the API address is
+         <code id="apiBase"></code>. For a website on the internet you need a secure HTTPS tunnel or
+         reverse proxy to this computer — <b>never expose this admin panel or the port directly to the
+         internet</b>, and never share the admin password or API keys publicly.</p>
+      <pre id="example"></pre>
+      <div class="warn"><b>Internet use (like a public API):</b> run <code>START_TUNNEL.bat</code>
+        to get a free temporary public HTTPS URL (<code>https://...trycloudflare.com</code>).
+        Your PC, the server, and the tunnel must stay on. The temporary URL changes on every
+        restart, so update your web app setting each time. For a permanent URL
+        (e.g. <code>api.yourdomain.com</code>) you need your own domain and a named tunnel.
+        The admin panel is blocked through the tunnel — only the API with a key works.
+        Never share the admin password. API keys placed in public frontend code can be
+        copied by visitors, so use keys from your own backend where possible.</div>
+      <p>OpenAI-compatible endpoint: <code>POST /v1/chat/completions</code> with model
+         <code>auraltyx-ai-100m</code>. Simple endpoint: <code>POST /api/generate</code>
+         with <code>{"message": "..."}</code>. Send the key as
+         <code>Authorization: Bearer YOUR_KEY</code> or <code>x-api-key: YOUR_KEY</code>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Change admin password</h2>
+      <input id="curPw" type="password" placeholder="Current password">
+      <input id="newPw" type="password" placeholder="New password (at least 8 characters)">
+      <div class="row">
+        <button id="changePwBtn">Change password</button>
+        <button class="ghost" id="logoutBtn">Log out</button>
+      </div>
+      <p id="pwMsg"></p>
+    </div>
+
+    <div class="card">
+      <h2>Settings</h2>
+      <p>App name: <b>Auraltyx Chat</b><br>
+         AI model: <b>Auraltyx AI 100M</b> (id: auraltyx-ai-100m)<br>
+         Developer: Rakib Hasan Rimon &middot; rakibhasanrimon77@gmail.com &middot;
+         rakibhasanrimon.wordpress.com</p>
+    </div>
+    <p style="text-align:center;color:#5b6650;font-size:13px;margin-top:18px">
+      Auraltyx Chat &middot; AI model: Auraltyx AI 100M &middot; Developer: Rakib Hasan Rimon &middot;
+      rakibhasanrimon77@gmail.com &middot; rakibhasanrimon.wordpress.com<br>
+      Copyright &copy; 2026 Rakib Hasan Rimon. All Rights Reserved.</p>
+  </div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  $('apiBase').textContent = location.origin;
+  $('example').textContent =
+`const res = await fetch("${location.origin}/v1/chat/completions", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer YOUR_API_KEY"
+  },
+  body: JSON.stringify({
+    model: "auraltyx-ai-100m",
+    messages: [{ role: "user", content: "What is a noun?" }]
+  })
+});
+const data = await res.json();
+console.log(data.choices[0].message.content);`;
+
+  async function api(path, options = {}) {
+    const res = await fetch(path, {headers: {'Content-Type': 'application/json'}, ...options});
+    return {status: res.status, data: await res.json().catch(() => ({}))};
+  }
+  async function loadKeys() {
+    const {status, data} = await api('/admin/keys');
+    if (status !== 200) { $('panel').classList.add('hidden'); $('loginCard').classList.remove('hidden'); return; }
+    $('loginCard').classList.add('hidden'); $('panel').classList.remove('hidden');
+    const t = data.totals || {};
+    $('totals').textContent = `Total: ${t.requests||0} requests · ${t.input_tokens||0} input tokens · ` +
+      `${t.output_tokens||0} output tokens · Today: ${t.today_requests||0} requests, ${t.today_tokens||0} tokens · ` +
+      `${t.active_keys||0}/${t.keys||0} keys active` +
+      (data.lan_url ? ` · LAN mode: phone on same Wi-Fi can use ${data.lan_url} with an API key (trusted Wi-Fi only, never port-forward)` : ' · LAN mode off (localhost only; use START_LAN.bat for phone on same Wi-Fi)');
+    const maxUse = Math.max(1, ...data.keys.map(k => k.usage || 0));
+    $('keyRows').innerHTML = data.keys.map(k => `<tr>
+      <td>${k.name.replace(/</g,'&lt;')}<br><small>${k.created}</small></td><td><code>${k.masked}</code></td>
+      <td>${k.usage}<div style="height:6px;border-radius:3px;background:rgba(140,180,90,.25);margin-top:4px">
+        <div style="height:6px;border-radius:3px;background:linear-gradient(90deg,#a8c256,#4f9d94);width:${Math.round(100*(k.usage||0)/maxUse)}%"></div></div></td>
+      <td>${k.input_tokens||0}</td><td>${k.output_tokens||0}</td>
+      <td>${k.today_requests||0} req<br><small>${k.today_tokens||0} tokens</small></td>
+      <td>${k.last_used || '—'}</td><td>${k.revoked ? 'Revoked' : 'Active'}</td>
+      <td>${k.revoked ? '' : `<button class="small ghost" onclick="revokeKey('${k.id}')">Revoke</button>`}
+          <button class="small ghost" onclick="deleteKey('${k.id}')">Delete</button></td></tr>`).join('')
+      || '<tr><td colspan="9">No keys yet. Create your first key above.</td></tr>';
+  }
+  window.revokeKey = async id => { await api('/admin/keys/' + id + '/revoke', {method: 'POST'}); loadKeys(); };
+  window.deleteKey = async id => { await api('/admin/keys/' + id, {method: 'DELETE'}); loadKeys(); };
+  $('loginBtn').onclick = async () => {
+    const {status, data} = await api('/admin/login', {method: 'POST',
+      body: JSON.stringify({password: $('password').value})});
+    if (status === 200) { $('loginMsg').textContent = ''; loadKeys(); }
+    else $('loginMsg').textContent = data.error || 'Wrong password.';
+  };
+  $('password').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+  $('createBtn').onclick = async () => {
+    const {status, data} = await api('/admin/keys', {method: 'POST',
+      body: JSON.stringify({name: $('keyName').value})});
+    if (status === 200) {
+      $('newKey').style.display = 'block';
+      $('newKey').innerHTML = '<b>Copy your new API key now (shown only once):</b><br><code>' +
+        data.key + '</code> <button class="small" onclick="navigator.clipboard.writeText(\'' +
+        data.key + '\')">Copy</button>';
+      $('keyName').value = ''; loadKeys();
+    }
+  };
+  $('changePwBtn').onclick = async () => {
+    const {status, data} = await api('/admin/change-password', {method: 'POST',
+      body: JSON.stringify({current: $('curPw').value, new: $('newPw').value})});
+    $('pwMsg').textContent = data.message || data.error || '';
+    if (status === 200) setTimeout(() => location.reload(), 1200);
+  };
+  $('logoutBtn').onclick = async () => { await api('/admin/logout', {method: 'POST'}); location.reload(); };
+  loadKeys();
+</script>
+</body>
+</html>
