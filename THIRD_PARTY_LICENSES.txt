@@ -1,0 +1,62 @@
+THIRD-PARTY OPEN-SOURCE COMPONENTS
+===================================
+This package mixes original work by Rakib Hasan Rimon (model architecture,
+training code, application code, user interface, and original Bangla/English
+grammar questions) with the open-source components and open data listed
+below. Each keeps its own licence.
+
+1. NumPy (runtime library, installed separately by START.bat)
+   Licence: BSD 3-Clause Licence.
+   Copyright (c) 2005-2024, NumPy Developers.
+   Used for: running the model on your computer (matrix maths).
+   Full licence text: https://numpy.org/doc/stable/license.html
+
+2. SentencePiece (tokenizer training tool, used during the build only;
+   a small original pure-Python tokenizer reader is included in app/)
+   Licence: Apache License 2.0.
+   Copyright Google Inc. and contributors.
+   Used for: training the Bangla/English BPE tokenizer vocabulary.
+   Full licence text: https://www.apache.org/licenses/LICENSE-2.0
+
+3. PyTorch (training library, used during the build only, not included)
+   Licence: BSD-style licence (PyTorch License).
+   Used for: training the neural network from scratch.
+   Full licence text: https://github.com/pytorch/pytorch/blob/main/LICENSE
+
+4. PyArrow (data reading tool, used during the build only, not included)
+   Licence: Apache License 2.0.
+   Used for: reading the open Bangla and English corpora.
+   Full licence text: https://www.apache.org/licenses/LICENSE-2.0
+
+5. Python standard library (local web server)
+   Licence: Python Software Foundation License.
+   Used for: the local chat server in app/server.py.
+
+OPEN TRAINING DATA
+==================
+See DATA_SOURCES.md for the full list. In short:
+- Bangla text: Wikimedia projects (Bangla Wikipedia, Wikisource, Wikibooks,
+  Wikiquote, Wikivoyage) via the Bangla NLP Corpus dataset.
+  Licence: CC BY-SA 4.0. Attribution: Wikimedia contributors.
+  https://creativecommons.org/licenses/by-sa/4.0/
+- Simple English Wikipedia text. Licence: CC BY-SA 3.0 / 4.0.
+  Attribution: Wikipedia contributors.
+- Public-domain English books from Project Gutenberg and public-domain
+  English grammar books from the Internet Archive. The book texts are in
+  the public domain; Project Gutenberg's own trademark/licence terms apply
+  to its name and header text, which were removed before training.
+- Bangladeshi culture/history documents selected from the Bangla Wikimedia
+  corpus above. Licence: CC BY-SA 4.0. Attribution: Wikimedia contributors.
+- Title: web.dev Learn HTML / Learn CSS / Learn JavaScript.
+  Author/source: Google web.dev contributors, https://web.dev/learn
+  Licence: Creative Commons Attribution 4.0 (CC BY 4.0).
+  https://creativecommons.org/licenses/by/4.0/
+- Title: "Prealgebra 2e". Author/source: OpenStax, Rice University,
+  https://openstax.org/details/books/prealgebra-2e
+  Licence: Creative Commons Attribution 4.0 (CC BY 4.0).
+  https://creativecommons.org/licenses/by/4.0/
+- Original Bangla and English questions (grammar, culture, maths, coding,
+  identity) written for this build: Copyright (c) 2026 Rakib Hasan Rimon.
+
+No pretrained model weights from any other model were used. The neural
+network in this package was trained from random initialisation.

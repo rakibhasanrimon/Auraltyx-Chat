@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+model/weights.npz
+*.npz
+*.pt
+checkpoints/
+.env
+api_keys.json
+admin.json

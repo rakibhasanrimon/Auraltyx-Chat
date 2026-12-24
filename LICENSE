@@ -1,0 +1,36 @@
+Auraltyx AI 100M
+Copyright (c) 2026 Rakib Hasan Rimon. All Rights Reserved.
+
+Developed by Rakib Hasan Rimon.
+This was built by Rakib Hasan Rimon, taking help from AI-assisted tools.
+Email: rakibhasanrimon77@gmail.com
+Website: https://rakibhasanrimon.wordpress.com/
+
+PROPRIETARY EDUCATIONAL LICENCE
+
+This software, including the Auraltyx AI 100M model weights, tokenizer,
+application code, user interface, admin panel, art generator, and
+documentation, is the original work of Rakib Hasan Rimon, except for the
+open-source components and open data listed in THIRD_PARTY_LICENSES.txt
+and DATA_SOURCES.md, which remain under their own licences.
+
+You are granted a personal, non-transferable licence to run this software
+on your own computer for private educational and personal use, and to use
+its API in your own projects.
+
+Without the prior written permission of Rakib Hasan Rimon, you may NOT:
+- copy or redistribute this software or the model weights;
+- sell, rent, or use it commercially as a product or service;
+- modify it and present the result as your own work;
+- remove or change the developer name, email, website, copyright
+  notices, or this licence;
+- claim authorship or ownership of Auraltyx AI 100M.
+
+Open-source components and training data keep their original licences and
+attributions as listed in THIRD_PARTY_LICENSES.txt and DATA_SOURCES.md.
+Nothing in this licence changes those licences.
+
+This is a small experimental model trained from scratch. It can make
+mistakes and give wrong answers. It is provided "as is", without warranty
+of any kind. The developer is not responsible for any loss or damage from
+using it. Always check important answers with a trusted source.
